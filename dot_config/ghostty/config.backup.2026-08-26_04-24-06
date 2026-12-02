@@ -1,0 +1,6 @@
+#font-family = Liga SFMono Nerd Font 
+theme = Argonaut
+window-theme = ghostty
+window-height = 45
+window-width = 135
+window-decoration = auto

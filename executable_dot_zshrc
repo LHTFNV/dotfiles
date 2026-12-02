@@ -1,0 +1,154 @@
+# ============================================================
+# ZSH CONFIGURATION
+# Fedora Linux | Oh My Zsh | Powerlevel10k
+# ============================================================
+
+# -------------------- ENVIRONMENT ----------------------------
+
+export XDG_CONFIG_HOME="$HOME/.config"
+export BROWSER="google-chrome"
+export ZSH="$HOME/.oh-my-zsh"
+
+# Remove duplicate PATH entries and manage PATH as an array.
+typeset -U PATH path
+
+path=(
+    "$HOME/.spoof-dpi/bin"
+    "$HOME/.local/bin"
+    "$HOME/.npm/bin"
+    "$HOME/.cargo/bin"
+    "$HOME/perl5/bin"
+    "$HOME/.opencode/bin"
+    $path
+)
+
+# Perl local installation
+export PERL5LIB="$HOME/perl5/lib/perl5${PERL5LIB:+:$PERL5LIB}"
+export PERL_LOCAL_LIB_ROOT="$HOME/perl5${PERL_LOCAL_LIB_ROOT:+:$PERL_LOCAL_LIB_ROOT}"
+export PERL_MB_OPT="--install_base $HOME/perl5"
+export PERL_MM_OPT="INSTALL_BASE=$HOME/perl5"
+
+# Powerlevel10k instant prompt
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+    source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# -------------------- HISTORY --------------------------------
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+
+setopt EXTENDED_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
+setopt HIST_SAVE_NO_DUPS
+setopt SHARE_HISTORY
+
+# -------------------- SHELL BEHAVIOR -------------------------
+
+setopt AUTO_CD
+setopt AUTO_PUSHD
+setopt PUSHD_IGNORE_DUPS
+setopt INTERACTIVE_COMMENTS
+
+# -------------------- POWERLEVEL10K --------------------------
+
+ZSH_THEME="powerlevel10k/powerlevel10k"
+
+POWERLEVEL9K_COLOR_SCHEME="dark"
+
+POWERLEVEL9K_OS_ICON_BACKGROUND="white"
+POWERLEVEL9K_OS_ICON_FOREGROUND="blue"
+
+POWERLEVEL9K_DIR_HOME_FOREGROUND="white"
+POWERLEVEL9K_DIR_HOME_SUBFOLDER_FOREGROUND="white"
+POWERLEVEL9K_DIR_DEFAULT_FOREGROUND="white"
+
+POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
+    ssh
+    context
+    dir
+    rbenv
+    root_indicator
+)
+
+POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(
+    status
+    background_jobs
+    ram
+    time
+)
+
+POWERLEVEL9K_PROMPT_ON_NEWLINE=true
+
+# -------------------- FZF -------------------------------------
+
+export FZF_DEFAULT_OPTS='
+--color=fg:#f8f8f2,bg:#282a36,hl:#bd93f9
+--color=fg+:#f8f8f2,bg+:#44475a,hl+:#bd93f9
+--color=info:#ffb86c,prompt:#50fa7b,pointer:#ff79c6
+--color=marker:#ff79c6,spinner:#ffb86c,header:#6272a4
+'
+
+# -------------------- OH MY ZSH PLUGINS ----------------------
+
+plugins=(
+    fzf-zsh-plugin
+    zsh-completions
+    zsh-autosuggestions
+    sudo
+    web-search
+    fast-syntax-highlighting
+)
+
+source "$ZSH/oh-my-zsh.sh"
+
+# -------------------- COMPLETIONS ----------------------------
+
+# Oh My Zsh initializes completion system automatically.
+
+# -------------------- KEYBINDINGS ----------------------------
+
+bindkey -e
+
+[[ -n "${key[Home]}" ]]     && bindkey "${key[Home]}" beginning-of-line
+[[ -n "${key[End]}" ]]      && bindkey "${key[End]}" end-of-line
+[[ -n "${key[Insert]}" ]]   && bindkey "${key[Insert]}" overwrite-mode
+[[ -n "${key[Delete]}" ]]   && bindkey "${key[Delete]}" delete-char
+[[ -n "${key[Up]}" ]]       && bindkey "${key[Up]}" up-line-or-history
+[[ -n "${key[Down]}" ]]     && bindkey "${key[Down]}" down-line-or-history
+[[ -n "${key[Left]}" ]]     && bindkey "${key[Left]}" backward-char
+[[ -n "${key[Right]}" ]]    && bindkey "${key[Right]}" forward-char
+[[ -n "${key[PageUp]}" ]]   && bindkey "${key[PageUp]}" beginning-of-buffer-or-history
+[[ -n "${key[PageDown]}" ]] && bindkey "${key[PageDown]}" end-of-buffer-or-history
+
+# -------------------- USER ALIASES ---------------------------
+
+[[ -f "$HOME/.alias_zsh" ]] && source "$HOME/.alias_zsh"
+
+# -------------------- SUFFIX ALIASES -------------------------
+
+alias -s mp3=mpv
+alias -s m4a=mpv
+alias -s flac=mpv
+alias -s mp4=mpv
+alias -s mkv=mpv
+alias -s webm=mpv
+
+alias -s conf=micro
+alias -s txt=micro
+
+# -------------------- MARKER ---------------------------------
+
+export MARKER_KEY_NEXT_PLACEHOLDER="\C-b"
+
+[[ -s "$HOME/.local/share/marker/marker.sh" ]] \
+    && source "$HOME/.local/share/marker/marker.sh"
+
+# -------------------- ENVMAN ---------------------------------
+
+[[ -s "$HOME/.config/envman/load.sh" ]] \
+    && source "$HOME/.config/envman/load.sh"
+

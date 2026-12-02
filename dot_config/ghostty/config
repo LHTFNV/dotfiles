@@ -1,0 +1,9 @@
+font-family = Maple Mono NF
+font-feature = +calt, +cv01, +ss01, +zero
+font-size = 12.5
+theme = Arizona Monsoon
+window-theme = ghostty
+window-height = 40
+window-width = 127
+window-decoration = auto
+
