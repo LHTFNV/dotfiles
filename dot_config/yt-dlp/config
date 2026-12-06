@@ -1,0 +1,41 @@
+# ==========================================
+# yt-dlp — Fedora 45
+# Max 1080p | MP4 only
+# ==========================================
+
+# VIDEO: максимум 1080p, только MP4
+-f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]"
+
+# OUTPUT CONTAINER
+--merge-output-format mp4
+--remux-video mp4
+
+# FILE NAMES
+-o "%(title).200B [%(id)s].%(ext)s"
+--trim-filenames 180
+--no-mtime
+
+# METADATA
+--embed-metadata
+--embed-thumbnail
+--convert-thumbnails jpg
+
+# NETWORK
+--retries 10
+--fragment-retries 10
+--extractor-retries 3
+--socket-timeout 30
+--concurrent-fragments 4
+
+# PLAYLISTS
+--no-playlist
+
+# PROGRESS
+--progress
+--console-title
+
+# SAFETY
+--no-overwrites
+--continue
+
+-o "%(title)s.%(ext)s"

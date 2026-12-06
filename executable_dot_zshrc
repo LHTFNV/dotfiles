@@ -1,3 +1,5 @@
+# Add deno completions to search path
+if [[ ":$FPATH:" != *":/home/vm/.zsh/completions:"* ]]; then export FPATH="/home/vm/.zsh/completions:$FPATH"; fi
 # ============================================================
 # ZSH CONFIGURATION
 # Fedora Linux | Oh My Zsh | Powerlevel10k
@@ -152,3 +154,4 @@ export MARKER_KEY_NEXT_PLACEHOLDER="\C-b"
 [[ -s "$HOME/.config/envman/load.sh" ]] \
     && source "$HOME/.config/envman/load.sh"
 
+. "/home/vm/.deno/env"

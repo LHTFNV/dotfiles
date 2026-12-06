@@ -84,3 +84,5 @@ set PATH $PATH ~/.cargo/bin
 
 # Added by Antigravity CLI installer
 export PATH="/home/vm/.local/bin:$PATH"
+. "/home/vm/.deno/env"
+source /home/vm/.local/share/bash-completion/completions/deno.bash

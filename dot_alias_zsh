@@ -9,7 +9,7 @@ alias yazi="/home/vm/.cargo/bin/yazi"
 alias tree="tree -C"
 alias cleanup="find . -type f -name '*.DS_Store' -ls -delete"
 alias f="fzf --preview 'bat --color=always --style=numbers --line-range=:500 {}'"
-alias mp3="yt-dlp  --ignore-errors --format bestaudio --extract-audio --audio-format mp3 --audio-quality  320K"
+alias mp3='yt-dlp --ignore-config -f bestaudio -x --audio-format mp3 --audio-quality 0 --embed-metadata --embed-thumbnail -o "%(title)s.%(ext)s"'
 alias q="exit"
 alias n="cd /mnt/sdb1/Nextcloud/"
 alias upd="sudo dnf --refresh upgrade -y; sudo dnf -y autoremove; sudo dnf clean all;sudo journalctl --vacuum-time=1weeks; flatpak update -y;python3 -m pip install -U yt-dlp;omz update; hblock"
