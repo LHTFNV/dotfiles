@@ -2,6 +2,8 @@
 alias vts="virsh-tui -c qemu:///session"
 alias vtw="virsh-tui -c qemu:///system"
 
+
+alias dotsload="cd ~/.local/share/chezmoi && chezmoi re-add && chezmoi diff && chezmoi push"
 alias sunset="python3 ~/.local/bin/sunset.py"
 alias sunset2="python3 ~/.local/bin/sunset2.py"
 alias fastfetch="fastfetch --logo OSX --color red"
