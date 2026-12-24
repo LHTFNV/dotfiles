@@ -1,0 +1,75 @@
+! ╭──────────────────────────────────────────────────────────────╮
+! │ URxvt · Fedora · Catppuccin Mocha                           │
+! ╰──────────────────────────────────────────────────────────────╯
+
+! Keep the terminal crisp under Wayland/XWayland compositors.
+URxvt.depth: 32
+URxvt.background: #1e1e2e
+URxvt.foreground: #cdd6f4
+URxvt.cursorColor: #f5e0dc
+URxvt.cursorColor2: #1e1e2e
+URxvt.pointerColor: #f5e0dc
+URxvt.borderColor: #181825
+URxvt.highlightColor: #45475a
+URxvt.highlightTextColor: #cdd6f4
+
+! Catppuccin Mocha ANSI palette.
+URxvt.color0:  #313244
+URxvt.color1:  #f38ba8
+URxvt.color2:  #a6e3a1
+URxvt.color3:  #f9e2af
+URxvt.color4:  #89b4fa
+URxvt.color5:  #cba6f7
+URxvt.color6:  #94e2d5
+URxvt.color7:  #bac2de
+URxvt.color8:  #585b70
+URxvt.color9:  #f38ba8
+URxvt.color10: #a6e3a1
+URxvt.color11: #f9e2af
+URxvt.color12: #89b4fa
+URxvt.color13: #cba6f7
+URxvt.color14: #94e2d5
+URxvt.color15: #a6adc8
+URxvt.colorBD: #f5e0dc
+URxvt.colorUL: #89b4fa
+URxvt.colorIT: #cba6f7
+
+! Type, spacing and readable scrollback.
+URxvt.font: xft:Maple Mono NF:size=13
+URxvt.boldFont: xft:Maple Mono NF:style=Bold:size=13
+URxvt.italicFont: xft:Maple Mono NF:style=Italic:size=13
+URxvt.boldItalicFont: xft:Maple Mono NF:style=Bold Italic:size=13
+URxvt.letterSpace: 0
+URxvt.lineSpace: 2
+URxvt.internalBorder: 12
+URxvt.geometry: 120x36
+URxvt.saveLines: 20000
+URxvt.scrollBar: false
+URxvt.scrollTtyOutput: false
+URxvt.scrollTtyKeypress: true
+URxvt.cursorBlink: false
+URxvt.urgentOnBell: true
+URxvt.visualBell: false
+URxvt.pastableTabs: false
+
+! Useful built-in Perl extensions: clickable URLs, tabs, clipboard sync,
+! searchable scrollback, and a small runtime options menu.
+URxvt.perl-ext-common: default,matcher,tabbed,selection-to-clipboard,searchable-scrollback,option-popup
+URxvt.url-launcher: /usr/bin/xdg-open
+URxvt.urlButton: 1
+URxvt.matcher.button: 1
+URxvt.matcher.rend.0: Uline Bold fg4
+
+! Keyboard workflow.
+URxvt.keysym.Control-Shift-U: matcher:select
+URxvt.keysym.Control-Shift-L: matcher:list
+URxvt.keysym.M-s: searchable-scrollback:start
+
+! Built-in tabbed extension: Shift-Left/Right switches tabs,
+! Shift-Down opens a tab; Ctrl-Left/Right reorders tabs.
+URxvt.tabbed.tabbar-fg: 6
+URxvt.tabbed.tabbar-bg: 0
+URxvt.tabbed.tab-fg: 0
+URxvt.tabbed.tab-bg: 4
+
+! Ctrl+Button2 opens the URxvt runtime options menu.
